@@ -13,6 +13,13 @@
    ============================================================================= */
 @import 'tailwindcss';
 
+/* Register Google Sans as the default sans font. Tailwind v4 derives the
+   document's default font (--default-font-family) from --font-sans, so this
+   makes Google Sans the project-wide default AND powers the `font-sans` utility. */
+@theme {
+  --font-sans: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   /* Box sizing */
   *,
@@ -51,6 +58,9 @@
   body {
     line-height: 1.5;
     min-height: 100vh;
+    /* Google Sans variable-font settings (matches the font's usage guidance) */
+    font-optical-sizing: auto;
+    font-variation-settings: 'GRAD' 0;
     /* Crisper font rendering */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
