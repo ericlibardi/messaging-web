@@ -13,11 +13,54 @@
    ============================================================================= */
 @import 'tailwindcss';
 
+/* Font Awesome Free (solid / regular / brands) — icon classes such as
+   `fa-solid fa-comment`. Deliberately left *unlayered* so its font-family and
+   font-weight rules outrank Tailwind's `font-*` utilities; layering it under
+   `base` would let a stray `font-sans` on an <i> swap the glyph for a blank box.
+   The webfont files are resolved from node_modules and emitted by the builder. */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
 /* Register Google Sans as the default sans font. Tailwind v4 derives the
    document's default font (--default-font-family) from --font-sans, so this
    makes Google Sans the project-wide default AND powers the `font-sans` utility. */
 @theme {
   --font-sans: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* ---------------------------------------------------------------------------
+     Color palette — "Modern Indigo"
+
+     Semantic tokens, not raw hues: every entry becomes a Tailwind utility across
+     all color-aware properties, e.g. `bg-primary`, `text-text-secondary`,
+     `border-border`, `hover:bg-primary-hover`, `ring-error/40`.
+     --------------------------------------------------------------------------- */
+
+  /* Brand */
+  --color-primary: #6366f1; /* Indigo */
+  --color-primary-hover: #4f46e5; /* Dark Indigo */
+
+  /* Shell */
+  --color-background: #f8fafc; /* Light Gray — app canvas */
+  --color-surface: #ffffff; /* White — cards, chat panel */
+  --color-sidebar: #1e293b; /* Dark Slate */
+
+  /* Chat bubbles */
+  --color-message-sent: #6366f1; /* Indigo */
+  --color-message-received: #e2e8f0; /* Light Gray */
+
+  /* Typography */
+  --color-text-primary: #0f172a; /* Dark Gray */
+  --color-text-secondary: #64748b; /* Gray */
+
+  /* Lines */
+  --color-border: #cbd5e1; /* Light Border */
+
+  /* Presence */
+  --color-online: #22c55e; /* Green */
+  --color-away: #f59e0b; /* Amber */
+  --color-offline: #94a3b8; /* Gray */
+
+  /* Feedback */
+  --color-error: #ef4444; /* Red */
 }
 
 @layer base {
@@ -66,8 +109,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     /* Base palette (Tailwind theme tokens exposed as CSS variables in v4) */
-    background-color: var(--color-white);
-    color: var(--color-gray-800);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
   }
 
   /* Make images easier to work with */
