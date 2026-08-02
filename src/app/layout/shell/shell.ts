@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 
-import { NavBar } from '../nav-bar/nav-bar';
+import { Sidebar } from '../sidebar/sidebar';
 
 @Component({
   selector: 'web-chat-shell',
-  imports: [NavBar],
+  imports: [Sidebar],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
