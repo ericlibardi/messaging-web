@@ -12,5 +12,11 @@
     "placeholder": "Type a message…",
     "send": "Send",
     "empty": "No messages yet. Say hello!"
+  },
+  "sidebar": {
+    "logoAlt": "Logo",
+    "chats": "Chats",
+    "contacts": "Contacts",
+    "settings": "Settings"
   }
 }
