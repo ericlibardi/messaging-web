@@ -12,5 +12,11 @@
     "placeholder": "Escribe un mensaje…",
     "send": "Enviar",
     "empty": "Aún no hay mensajes. ¡Saluda!"
+  },
+  "sidebar": {
+    "logoAlt": "Logotipo",
+    "chats": "Chats",
+    "contacts": "Contactos",
+    "settings": "Ajustes"
   }
 }
