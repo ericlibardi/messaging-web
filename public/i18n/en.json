@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Webchat"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "es": "Spanish"
+  },
+  "chat": {
+    "title": "Chat",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "empty": "No messages yet. Say hello!"
+  }
+}
