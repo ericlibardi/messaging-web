@@ -16,7 +16,7 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "web-chats",
       "architect": {
         "build": {
           "builder": "@angular/build:application",

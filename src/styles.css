@@ -70,6 +70,10 @@
   *::after {
     box-sizing: border-box;
   }
+  
+  router-outlet {
+    display: contents;
+  }
 
   /* Reset margins */
   body,

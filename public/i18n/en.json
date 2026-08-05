@@ -7,6 +7,9 @@
     "en": "English",
     "es": "Spanish"
   },
+  "chats": {
+    "title": "Chats"
+  },
   "chat": {
     "title": "Chat",
     "placeholder": "Type a message…",
