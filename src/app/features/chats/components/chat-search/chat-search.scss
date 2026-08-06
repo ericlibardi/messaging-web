@@ -1,0 +1,18 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+
+  @include mat.form-field-overrides(
+    (
+      container-height: 44px,
+      container-vertical-padding: 10px,
+      // Rounded search box.
+      outlined-container-shape: 16px,
+      // Tailwind greys: light at rest, darker on hover. Focus keeps the brand
+      // colour inherited from the theme.
+      outlined-outline-color: var(--color-gray-200),
+      outlined-hover-outline-color: var(--color-gray-400),
+    )
+  );
+}

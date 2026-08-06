@@ -11,7 +11,11 @@
    margin resets, img display/max-width, `font: inherit` on form controls,
    line-height: 1.5). These are kept per project preference; trim freely.
    ============================================================================= */
-@import 'tailwindcss';
+/* `theme(static)` emits every theme variable, not just the ones a utility class
+   happens to use. Component stylesheets are compiled by Sass *outside* Tailwind's
+   scanner, so a `var(--color-gray-200)` written in a component .scss (e.g. the
+   Material token overrides in chat-search) would otherwise resolve to nothing. */
+@import 'tailwindcss' theme(static);
 
 /* Font Awesome Free (solid / regular / brands) — icon classes such as
    `fa-solid fa-comment`. Deliberately left *unlayered* so its font-family and
@@ -32,6 +36,11 @@
      Semantic tokens, not raw hues: every entry becomes a Tailwind utility across
      all color-aware properties, e.g. `bg-primary`, `text-text-secondary`,
      `border-border`, `hover:bg-primary-hover`, `ring-error/40`.
+
+     This block is the single source of truth for app color. Angular Material
+     reads it too: `material-theme.scss` maps `--mat-sys-*` onto these tokens.
+     When `--color-primary` or `--color-error` changes, regenerate the Material
+     tonal palettes — see the command in `material-theme.scss`.
      --------------------------------------------------------------------------- */
 
   /* Brand */
@@ -42,6 +51,7 @@
   --color-background: #f8fafc; /* Light Gray — app canvas */
   --color-surface: #ffffff; /* White — cards, chat panel */
   --color-sidebar: #1e293b; /* Dark Slate */
+  --color-sidebar-hover: #334155; /* Slate — sidebar item hover/active */
 
   /* Chat bubbles */
   --color-message-sent: #6366f1; /* Indigo */
@@ -70,7 +80,7 @@
   *::after {
     box-sizing: border-box;
   }
-  
+
   router-outlet {
     display: contents;
   }
@@ -139,9 +149,10 @@
     min-height: 100%;
   }
 
-  /* Consistent, accessible focus outline */
+  /* Consistent, accessible focus outline — brand token, not Tailwind's default
+     blue (`--color-blue-600` is not part of this project's palette). */
   :focus-visible {
-    outline: 2px solid var(--color-blue-600);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 }
