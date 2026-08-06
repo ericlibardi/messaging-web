@@ -1,0 +1,33 @@
+@let d = details();
+@let name = d.name;
+
+<div class="flex gap-3 py-3 px-6">
+  <div
+    class="size-12 overflow-hidden rounded-full flex-none"
+    [class]="!d.photoUrl ? 'flex justify-center items-center bg-gray-300' : ''"
+  >
+    @if (d.photoUrl; as photoUrl) {
+      <img class="object-cover" [src]="photoUrl" [alt]="name" />
+    } @else {
+      <i class="fa-solid fa-user-astronaut text-2xl text-gray-50"></i>
+    }
+  </div>
+
+  <div class="flex-auto min-w-0">
+    <span class="flex justify-between gap-2">
+      <h5 class="text-base font-bold truncate">{{ name }}</h5>
+      <p class="text-sm text-gray-500 flex-none">{{ d.lastMessageDate }}</p>
+    </span>
+
+    <span class="flex justify-between gap-2">
+      <p class="text-sm text-gray-500 truncate">{{ d.lastMessage }}</p>
+      @if (d.unreadMessagesCount > 0) {
+        <div
+          class="bg-primary text-white rounded-full min-w-[20px] h-[20px] flex items-center justify-center text-[10px] flex-none"
+        >
+          {{ d.unreadMessagesCount }}
+        </div>
+      }
+    </span>
+  </div>
+</div>

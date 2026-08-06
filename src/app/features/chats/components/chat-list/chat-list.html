@@ -3,4 +3,9 @@
     <web-chats-chat-list-header />
     <web-chats-chat-search />
   </div>
+
+  @for (chat of chats; track chat.id) {
+    <web-chats-chat-list-item [details]="chat" />
+  }
+
 </section>
