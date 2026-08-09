@@ -10,4 +10,6 @@ import { Chat } from '../../models/chat';
 export class ChatListItem {
   readonly details = input.required<Chat>();
 
+  readonly isActive = input<boolean>(false);
+
 }

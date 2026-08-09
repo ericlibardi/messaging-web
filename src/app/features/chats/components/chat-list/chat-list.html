@@ -5,7 +5,6 @@
   </div>
 
   @for (chat of chats; track chat.id) {
-    <web-chats-chat-list-item [details]="chat" />
+    <web-chats-chat-list-item [details]="chat" [isActive]="chat.id === chatActive()?.id" />
   }
-
 </section>

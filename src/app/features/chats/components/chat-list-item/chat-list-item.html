@@ -1,7 +1,7 @@
 @let d = details();
 @let name = d.name;
 
-<div class="flex gap-3 py-3 px-6">
+<div class="flex gap-3 py-3 px-6" [class.bg-indigo-50]="isActive()">
   <div
     class="size-12 overflow-hidden rounded-full flex-none"
     [class]="!d.photoUrl ? 'flex justify-center items-center bg-gray-300' : ''"

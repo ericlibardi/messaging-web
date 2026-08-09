@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ChatList } from './components/chat-list/chat-list';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-chats',
-  imports: [ChatList],
+  imports: [ChatList, RouterOutlet],
   templateUrl: './chats.html',
   styleUrl: './chats.scss',
   host: {

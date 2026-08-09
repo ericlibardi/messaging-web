@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ChatListHeader } from '../chat-list-header/chat-list-header';
 import { ChatSearch } from '../chat-search/chat-search';
 import { ChatListItem } from '../chat-list-item/chat-list-item';
@@ -12,8 +12,8 @@ import { Chat } from '../../models/chat';
   styleUrl: './chat-list.scss',
 })
 export class ChatList {
-
-
   readonly chats: Chat[] = MOCK_CHATS;
+
+  readonly chatActive = signal<Chat | null>(MOCK_CHATS[0]);
 
 }

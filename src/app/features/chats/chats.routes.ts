@@ -6,8 +6,12 @@ export const chatsRoutes: Routes = [
     loadComponent: () => import('./chats').then((m) => m.Chats),
     children: [
       {
+        path: '',
+        loadComponent: () => import('./components/empty-state/empty-state').then((m) => m.EmptyState),
+      },
+      {
         path: ':chatId',
-        loadChildren: () => import('./components/chat-list/chat-list').then((m) => m.ChatList),
+        loadComponent: () => import('./components/conversation/conversation').then((m) => m.Conversation),
       },
     ]
   },
