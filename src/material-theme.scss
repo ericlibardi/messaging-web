@@ -1,0 +1,96 @@
+// =============================================================================
+//  Angular Material theming
+//
+//  The app has exactly one palette, and it lives in the `@theme` block of
+//  `styles.css` (Tailwind v4 tokens: `--color-primary`, `--color-surface`, …).
+//  This file wires Angular Material to that same palette so a Material
+//  component and a Tailwind-styled element can never drift apart:
+//
+//   1. `mat.theme()` builds the full Material 3 system — containers, state
+//      layers, elevation, typography, density — from tonal palettes generated
+//      out of the brand hues. Those palettes live in `styles/_theme-colors.scss`
+//      and are GENERATED. After changing `--color-primary` or `--color-error`
+//      in `styles.css`, regenerate them with the matching hex values:
+//
+//        ng generate @angular/material:theme-color \
+//          --primary-color="#6366f1" --error-color="#ef4444" \
+//          --secondary-color="" --tertiary-color="" \
+//          --neutral-color="" --neutral-variant-color="" \
+//          --include-high-contrast=false --directory="src/styles/"
+//
+//      (The blank palettes are derived by Material from the primary hue, which
+//      is what keeps the greys subtly indigo-tinted instead of flat grey.)
+//
+//   2. The handful of system slots that sit right next to Tailwind-styled
+//      surfaces are then pinned to the app tokens themselves — see the bridge
+//      below. Material picks tone 40 of the palette for the light-theme primary
+//      (`#494bd6`), a shade darker than the brand tone 50 (`#6366f1`), so
+//      without the bridge a `mat-button` and a `bg-primary` div would render
+//      two different indigos.
+//
+//  Base element styles (background, text colour, `color-scheme`, sizing) are
+//  deliberately NOT set here — `styles.css` owns them. Rules in this file are
+//  unlayered and would silently outrank Tailwind's `@layer base`, no matter the
+//  stylesheet order in `angular.json`.
+//
+//  https://material.angular.dev/guide/theming
+//  https://material.angular.dev/guide/system-variables
+// =============================================================================
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as brand;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: brand.$primary-palette,
+        // `tertiary` intentionally omitted: it defaults to the primary palette,
+        // keeping accents monochromatic instead of the generator's magenta.
+        // The app is light-only (`color-scheme: light` in styles.css), so emit
+        // flat light values instead of `light-dark()` pairs. Switch this to
+        // `color-scheme` *and* relax styles.css to enable dark mode.
+        theme-type: light,
+      ),
+      // Single source of truth for the font stack: Tailwind's `--font-sans`
+      // ('Google Sans', …), so Material typography matches the document font.
+      typography: (
+          plain-family: var(--font-sans),
+          brand-family: var(--font-sans),
+          bold-weight: 700,
+          medium-weight: 500,
+          regular-weight: 400,
+        ),
+      density: 0,
+    )
+  );
+
+  // ---------------------------------------------------------------------------
+  //  Bridge: Material system colours -> app tokens
+  //
+  //  Only the slots that must match Tailwind-styled markup exactly are
+  //  overridden. Everything else (containers, fixed/inverse variants, state
+  //  layers) keeps its generated tonal value so Material's contrast pairs and
+  //  elevation hierarchy stay intact.
+  // ---------------------------------------------------------------------------
+
+  // Brand
+  --mat-sys-primary: var(--color-primary);
+  --mat-sys-surface-tint: var(--color-primary);
+
+  // Canvas & panels
+  --mat-sys-background: var(--color-background);
+  --mat-sys-on-background: var(--color-text-primary);
+  --mat-sys-surface: var(--color-surface);
+  --mat-sys-surface-container-lowest: var(--color-surface);
+
+  // Text
+  --mat-sys-on-surface: var(--color-text-primary);
+  --mat-sys-on-surface-variant: var(--color-text-secondary);
+
+  // Lines — the app has a single border token, so both outline levels share it
+  --mat-sys-outline: var(--color-border);
+  --mat-sys-outline-variant: var(--color-border);
+
+  // Feedback
+  --mat-sys-error: var(--color-error);
+}

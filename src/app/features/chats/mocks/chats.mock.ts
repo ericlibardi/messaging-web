@@ -1,0 +1,58 @@
+import { Chat } from '../models/chat';
+
+export const MOCK_CHATS: Chat[] = [
+  {
+    id: '1',
+    name: 'Alice Johnson',
+    photoUrl: 'https://i.pravatar.cc/150?img=5',
+    lastMessage: "That's great to hear!",
+    lastMessageDate: '10:24 AM',
+    unreadMessagesCount: 2,
+    status: 'online',
+  },
+  {
+    id: '2',
+    name: 'John Smith',
+    photoUrl: 'https://i.pravatar.cc/150?img=12',
+    lastMessage: 'See you tomorrow.',
+    lastMessageDate: '9:15 AM',
+    unreadMessagesCount: 1,
+    status: 'online',
+  },
+  {
+    id: '3',
+    name: 'Emma Wilson',
+    photoUrl: 'https://i.pravatar.cc/150?img=9',
+    lastMessage: 'Can you send me the file?',
+    lastMessageDate: 'Yesterday',
+    unreadMessagesCount: 0,
+    status: 'away',
+  },
+  {
+    id: '4',
+    name: 'Olivia Brown',
+    photoUrl: '',
+    lastMessage: 'Thank you!',
+    lastMessageDate: 'Yesterday',
+    unreadMessagesCount: 0,
+    status: 'offline',
+  },
+  {
+    id: '5',
+    name: 'James Taylor',
+    photoUrl: 'https://i.pravatar.cc/150?img=13',
+    lastMessage: "Let's catch up soon.",
+    lastMessageDate: 'Monday',
+    unreadMessagesCount: 0,
+    status: 'offline',
+  },
+  {
+    id: '6',
+    name: 'Sophia Martinez',
+    photoUrl: '',
+    lastMessage: 'Okay, no worries.',
+    lastMessageDate: 'Sunday',
+    unreadMessagesCount: 0,
+    status: 'offline',
+  },
+];

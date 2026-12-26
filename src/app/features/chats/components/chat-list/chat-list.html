@@ -1,0 +1,10 @@
+<section class="h-full border-r-[1.5px] border-border">
+  <div class="px-6">
+    <web-chats-chat-list-header />
+    <web-chats-chat-search />
+  </div>
+
+  @for (chat of chats; track chat.id) {
+    <web-chats-chat-list-item [details]="chat" [isActive]="chat.id === chatActive()?.id" />
+  }
+</section>
