@@ -1,1 +1,27 @@
-<p>conversation-header works!</p>
+@let d = details();
+@let name = d?.name;
+@let hasPhoto = !!d?.photoUrl;
+
+<div class="flex justify-between items-center py-6 px-8 border-b-[1.5px] border-border">
+  <div class="flex items-center gap-4">
+    <div
+      class="size-12 overflow-hidden rounded-full flex-none"
+      [class.flex]="!hasPhoto"
+      [class.justify-center]="!hasPhoto"
+      [class.items-center]="!hasPhoto"
+      [class.bg-gray-300]="!hasPhoto"
+    >
+      @if (d?.photoUrl; as photoUrl) {
+        <img class="object-cover" [src]="photoUrl" [alt]="name" />
+      } @else {
+        <i class="fa-solid fa-user-astronaut text-2xl text-gray-50" aria-hidden="true"></i>
+      }
+    </div>
+
+    <h5 class="text-xl font-bold truncate">{{ name }}</h5>
+  </div>
+
+  <span class="p-3 bg-gray-100 rounded-2xl text-gray-500 cursor-pointer hover:text-primary">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </span>
+</div>

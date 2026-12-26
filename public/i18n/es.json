@@ -8,7 +8,13 @@
     "es": "Español"
   },
   "chats": {
-    "title": "Chats"
+    "title": "Chats",
+    "emptyState": {
+      "imageAlt": "Estado vacío",
+      "title": "Selecciona un chat",
+      "description": "Elige una conversación de la lista para ver los mensajes y seguir chateando.",
+      "newChat": "Nuevo chat"
+    }
   },
   "chat": {
     "title": "Chat",

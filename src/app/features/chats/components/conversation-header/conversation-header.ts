@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Chat } from '../../models/chat';
 
 @Component({
   selector: 'web-chats-conversation-header',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './conversation-header.html',
   styleUrl: './conversation-header.scss',
 })
-export class ConversationHeader {}
+export class ConversationHeader {
+  readonly details = input.required<Chat | null>();
+}

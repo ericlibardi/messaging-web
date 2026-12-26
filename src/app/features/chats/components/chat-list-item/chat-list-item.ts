@@ -11,5 +11,4 @@ export class ChatListItem {
   readonly details = input.required<Chat>();
 
   readonly isActive = input<boolean>(false);
-
 }

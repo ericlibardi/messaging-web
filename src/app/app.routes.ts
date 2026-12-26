@@ -6,13 +6,15 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/shell/shell').then((m) => m.Shell),
     children: [
       {
-        path: '', pathMatch: 'full', redirectTo: 'chats'
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'chats',
       },
       {
         path: 'chats',
         loadChildren: () => import('./features/chats/chats.routes').then((m) => m.chatsRoutes),
-      }
-    ]
+      },
+    ],
   },
   {
     path: '**',

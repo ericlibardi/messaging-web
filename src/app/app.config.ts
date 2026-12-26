@@ -1,9 +1,9 @@
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection,
+  provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
 
@@ -14,8 +14,10 @@ import { TranslocoHttpLoader } from './core/transloco/transloco.loader';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes),
+    provideZonelessChangeDetection(),
+    // `withComponentInputBinding` binds route params/query params/data straight to
+    // component `input()`s, so components never have to inject ActivatedRoute.
+    provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(),
     provideTransloco({
       config: {

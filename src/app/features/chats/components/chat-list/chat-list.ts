@@ -15,5 +15,4 @@ export class ChatList {
   readonly chats: Chat[] = MOCK_CHATS;
 
   readonly chatActive = signal<Chat | null>(MOCK_CHATS[0]);
-
 }

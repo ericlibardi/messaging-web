@@ -8,7 +8,13 @@
     "es": "Spanish"
   },
   "chats": {
-    "title": "Chats"
+    "title": "Chats",
+    "emptyState": {
+      "imageAlt": "Empty State",
+      "title": "Select a chat",
+      "description": "Choose a conversation from the list to view messages and continue chatting.",
+      "newChat": "New chat"
+    }
   },
   "chat": {
     "title": "Chat",
