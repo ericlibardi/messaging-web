@@ -1,5 +1,3 @@
-import { PresenceStatus } from '../../../shared/models/presence-status';
-
 /**
  * Somebody the current user has added.
  *
@@ -18,7 +16,6 @@ export interface Contact {
   email: string;
   phone: string | null;
   photoUrl: string | null;
-  status: PresenceStatus;
 
   /** Name on the contact's own account. Server-owned; never edited from this app. */
   firstName: string;

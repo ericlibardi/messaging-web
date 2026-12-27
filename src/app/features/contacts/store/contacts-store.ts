@@ -3,7 +3,6 @@ import { Service, computed, inject, signal } from '@angular/core';
 import { Contact, ContactNameOverride, displayNameOf, resolvedName } from '../models/contact';
 import { DirectoryUser } from '../models/directory-user';
 import { ContactsApi } from '../services/contacts-api';
-import { PresenceStatus } from '../../../shared/models/presence-status';
 
 type LoadStatus = 'idle' | 'loading' | 'ready' | 'error';
 
@@ -173,14 +172,31 @@ export class ContactsStore {
     }
   }
 
-  // --- realtime entry points ---------------------------------------------------
-  // Called by the feature's realtime wiring once the socket lands, never by a
-  // component. Keyed by `userId`, because presence is a fact about an account.
+  /**
+   * Removes a contact, optimistically: the row disappears at once and comes
+   * back in its original position if the call fails.
+   */
+  async removeContact(contactId: string): Promise<boolean> {
+    const index = this._contacts().findIndex((contact) => contact.id === contactId);
+    if (index === -1) return false;
 
-  applyPresence(userId: string, status: PresenceStatus): void {
-    this._contacts.update((contacts) =>
-      contacts.map((contact) => (contact.userId === userId ? { ...contact, status } : contact)),
-    );
+    const removed = this._contacts()[index];
+
+    this._error.set(null);
+    this._contacts.update((contacts) => contacts.filter((contact) => contact.id !== contactId));
+
+    try {
+      await this.api.remove(contactId);
+      return true;
+    } catch {
+      this._contacts.update((contacts) => [
+        ...contacts.slice(0, index),
+        removed,
+        ...contacts.slice(index),
+      ]);
+      this._error.set('contacts.errors.removeFailed');
+      return false;
+    }
   }
 
   // --- internals ----------------------------------------------------------------

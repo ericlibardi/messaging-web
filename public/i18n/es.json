@@ -59,8 +59,11 @@
       "action": "Añade tu primer contacto"
     },
     "item": {
-      "realName": "Guardado por ti · {{name}}",
-      "editName": "Editar el nombre guardado de {{name}}"
+      "realName": "({{name}})",
+      "editName": "Editar el nombre guardado de {{name}}",
+      "moreOptions": "Más opciones para {{name}}",
+      "edit": "Editar nombre",
+      "delete": "Eliminar contacto"
     },
     "add": {
       "title": "Añadir contacto",
@@ -95,7 +98,14 @@
       "searchFailed": "No se pudo realizar la búsqueda. Inténtalo de nuevo.",
       "addFailed": "No se pudo añadir el contacto. Inténtalo de nuevo.",
       "renameFailed": "No se pudo guardar el nuevo nombre. Inténtalo de nuevo.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "removeFailed": "No se pudo eliminar el contacto. Inténtalo de nuevo."
+    },
+    "delete": {
+      "title": "¿Eliminar contacto?",
+      "description": "Se eliminará a {{name}} de tus contactos. Podrás volver a añadirlo más adelante con su correo o teléfono.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar"
     }
   }
 }

@@ -18,4 +18,6 @@ export class ContactList {
   readonly contacts = input.required<readonly Contact[]>();
 
   readonly editName = output<Contact>();
+
+  readonly deleteContact = output<Contact>();
 }

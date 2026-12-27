@@ -34,6 +34,7 @@
       class="flex-auto"
       [contacts]="store.visibleContacts()"
       (editName)="openEditName($event)"
+      (deleteContact)="confirmDelete($event)"
     />
   }
 </section>

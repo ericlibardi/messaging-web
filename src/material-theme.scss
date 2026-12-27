@@ -36,6 +36,7 @@
 //  https://material.angular.dev/guide/theming
 //  https://material.angular.dev/guide/system-variables
 // =============================================================================
+@use 'sass:string';
 @use '@angular/material' as mat;
 @use './styles/theme-colors' as brand;
 
@@ -93,4 +94,48 @@ html {
 
   // Feedback
   --mat-sys-error: var(--color-error);
+}
+
+// -----------------------------------------------------------------------------
+//  Menu panels
+//
+//  Global rather than component-scoped on purpose: a `mat-menu` renders into
+//  the CDK overlay container, which is attached to <body> and therefore outside
+//  every component's encapsulated styles. `:host` cannot reach it, and
+//  `::ng-deep` is not an option — so the tokens are set here, once, and every
+//  menu in the app inherits them.
+//
+//  Left generated: `surface-container`, which is a tonal neutral with an indigo
+//  cast. That is right for a tinted sheet sitting on the canvas, but a row
+//  action menu should read as a plain white popover like the rest of the app's
+//  surfaces.
+// -----------------------------------------------------------------------------
+.mat-mdc-menu-panel {
+  @include mat.menu-overrides(
+    (
+      container-color: var(--color-surface),
+      container-shape: 12px,
+      // Hairline plus drop shadow in a single token: a white panel on a white
+      // page needs an edge, and Material exposes no border token for menus.
+      container-elevation-shadow: string.unquote(
+          '0 0 0 1px var(--color-gray-200), 0 12px 24px -8px rgb(15 23 42 / 22%)'
+        ),
+      // Label sizing matches the app's `text-sm font-medium` rows rather than
+      // Material's larger `label-large`.
+      item-label-text-color: var(--color-text-primary),
+      item-label-text-size: 0.875rem,
+      item-label-text-weight: 500,
+      item-icon-color: var(--color-text-secondary),
+      item-leading-spacing: 14px,
+      item-trailing-spacing: 14px,
+      item-with-icon-leading-spacing: 14px,
+      item-with-icon-trailing-spacing: 14px,
+      // State layers must stay translucent — they paint over the label.
+      item-hover-state-layer-color: rgb(15 23 42 / 6%),
+      item-focus-state-layer-color: rgb(15 23 42 / 10%),
+      divider-color: var(--color-gray-100),
+      divider-top-spacing: 4px,
+      divider-bottom-spacing: 4px,
+    )
+  );
 }

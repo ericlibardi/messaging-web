@@ -59,8 +59,11 @@
       "action": "Add your first contact"
     },
     "item": {
-      "realName": "Saved by you · {{name}}",
-      "editName": "Edit the name saved for {{name}}"
+      "realName": "({{name}})",
+      "editName": "Edit the name saved for {{name}}",
+      "moreOptions": "More options for {{name}}",
+      "edit": "Edit name",
+      "delete": "Delete contact"
     },
     "add": {
       "title": "Add contact",
@@ -95,7 +98,14 @@
       "searchFailed": "Could not run the search. Try again.",
       "addFailed": "Could not add that contact. Try again.",
       "renameFailed": "Could not save the new name. Try again.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "removeFailed": "Could not delete that contact. Try again."
+    },
+    "delete": {
+      "title": "Delete contact?",
+      "description": "{{name}} will be removed from your contacts. You can add them again later by email or phone number.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
     }
   }
 }

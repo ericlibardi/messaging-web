@@ -10,7 +10,6 @@ const contact = (overrides: Partial<Contact> = {}): Contact => ({
   email: 'alice.johnson@example.com',
   phone: '+34 600 111 222',
   photoUrl: null,
-  status: 'online',
   firstName: 'Alice',
   lastName: 'Johnson',
   customFirstName: null,
@@ -115,6 +114,38 @@ describe('ContactsStore', () => {
     expect(store.error()).toBe('contacts.errors.renameFailed');
   });
 
+  it('removes a contact without refetching the list', async () => {
+    const list = vi.fn().mockResolvedValue([contact(), contact({ id: 'c2', userId: 'u2' })]);
+    const store = createStore({ list, remove: vi.fn().mockResolvedValue(undefined) });
+    await store.load();
+
+    const ok = await store.removeContact('c1');
+
+    expect(ok).toBe(true);
+    expect(store.contacts().map((c) => c.id)).toEqual(['c2']);
+    expect(list).toHaveBeenCalledTimes(1);
+  });
+
+  it('restores a contact in its original position when the delete fails', async () => {
+    const store = createStore({
+      list: vi
+        .fn()
+        .mockResolvedValue([
+          contact({ id: 'c1' }),
+          contact({ id: 'c2', userId: 'u2' }),
+          contact({ id: 'c3', userId: 'u3' }),
+        ]),
+      remove: vi.fn().mockRejectedValue(new Error('offline')),
+    });
+    await store.load();
+
+    const ok = await store.removeContact('c2');
+
+    expect(ok).toBe(false);
+    expect(store.contacts().map((c) => c.id)).toEqual(['c1', 'c2', 'c3']);
+    expect(store.error()).toBe('contacts.errors.removeFailed');
+  });
+
   it('appends an added contact without refetching the list', async () => {
     const list = vi.fn().mockResolvedValue([contact()]);
     const store = createStore({
@@ -128,14 +159,5 @@ describe('ContactsStore', () => {
     expect(ok).toBe(true);
     expect(store.contacts()).toHaveLength(2);
     expect(list).toHaveBeenCalledTimes(1);
-  });
-
-  it('updates presence by user id', async () => {
-    const store = createStore({ list: vi.fn().mockResolvedValue([contact()]) });
-    await store.load();
-
-    store.applyPresence('u1', 'away');
-
-    expect(store.contacts()[0].status).toBe('away');
   });
 });

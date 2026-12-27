@@ -21,6 +21,7 @@ const digits = (value: string): string => value.replace(/\D/g, '');
  *   search  GET    /users/search?q=
  *   add     POST   /contacts           { userId }
  *   rename  PATCH  /contacts/:id       { customFirstName, customLastName }
+ *   remove  DELETE /contacts/:id
  * Every method is already async, so swapping the implementation touches this
  * file only — see `docs/stores.md`.
  */
@@ -85,7 +86,6 @@ export class ContactsApi {
       email: user.email,
       phone: user.phone,
       photoUrl: user.photoUrl,
-      status: 'offline',
       firstName: user.firstName,
       lastName: user.lastName,
       customFirstName: null,
@@ -108,7 +108,16 @@ export class ContactsApi {
     return Promise.resolve({ ...updated });
   }
 
-  // TODO(product): `remove(contactId)` — DELETE /contacts/:id. Deleting and
-  // blocking a contact were agreed as a follow-up; nothing in the UI exposes
-  // them yet.
+  remove(contactId: string): Promise<void> {
+    const exists = this.rows.some((contact) => contact.id === contactId);
+    if (!exists) return Promise.reject(new Error(`Unknown contact ${contactId}`));
+
+    this.rows = this.rows.filter((contact) => contact.id !== contactId);
+
+    return Promise.resolve();
+  }
+
+  // TODO(product): blocking a contact. Agreed as a follow-up, and distinct from
+  // removing one: a blocked account must not be able to reach the user again,
+  // so it needs server-side state rather than a row deletion.
 }

@@ -9,6 +9,7 @@ import { ContactList } from './components/contact-list/contact-list';
 import { ContactsEmptyState } from './components/contacts-empty-state/contacts-empty-state';
 import { ContactsHeader } from './components/contacts-header/contacts-header';
 import { ContactsStore } from './store/contacts-store';
+import { DeleteContactDialog } from './components/delete-contact-dialog/delete-contact-dialog';
 import { EditContactNameDialog } from './components/edit-contact-name-dialog/edit-contact-name-dialog';
 import { SearchInput } from '../../shared/ui/search-input/search-input';
 
@@ -48,6 +49,16 @@ export class Contacts {
   protected openAddContact(): void {
     this.store.clearError();
     this.dialog.open(AddContactDialog, { autoFocus: 'first-tabbable' });
+  }
+
+  protected async confirmDelete(contact: Contact): Promise<void> {
+    const dialogRef = this.dialog.open<DeleteContactDialog, Contact, boolean>(DeleteContactDialog, {
+      data: contact,
+      autoFocus: 'first-tabbable',
+    });
+
+    const confirmed = await firstValueFrom(dialogRef.afterClosed());
+    if (confirmed) await this.store.removeContact(contact.id);
   }
 
   protected async openEditName(contact: Contact): Promise<void> {

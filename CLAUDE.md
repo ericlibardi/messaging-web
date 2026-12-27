@@ -299,14 +299,18 @@ Treat these as the current backlog, not as patterns to copy:
   "Pending" until accepted, and incoming requests arrive over the WebSocket. Needs a `requestStatus`
   field on `Contact`, a pending section in the list, an incoming-requests view at
   `/contacts/requests`, and new `contacts.*` keys in both i18n files.
-- **No way to remove or block a contact.** `ContactsApi` has no `remove()`, and nothing in the UI
-  exposes one. Agreed as a follow-up.
+- **No way to block a contact.** Removing one is done — the row's overflow menu offers Edit and
+  Delete, and `ContactsStore.removeContact()` is optimistic with a rollback. Blocking is still open,
+  and is deliberately not the same thing: a blocked account must not be able to reach the user
+  again, so it needs server-side state rather than a row deletion.
 - **No way to start a chat from a contact.** The obvious next action on a contact row, but it needs a
   deliberate design: features must not import from each other, so the link from `contacts` to a chat
   belongs in `shared/` or `core/`, not in a direct import.
-- **Presence is static.** `PresenceStatus` renders in the chat list, the conversation header and the
-  contact list, and `ContactsStore.applyPresence()` is ready for it, but nothing updates it — the
-  values come straight from the mocks. It moves when the WebSocket lands.
+- **Presence is static.** `PresenceStatus` renders in the chat list and the conversation header, but
+  nothing updates it — the values come straight from `MOCK_CHATS`. It moves when the WebSocket lands.
+  Contacts deliberately does **not** show presence: an address book is not a presence view, so
+  `Contact` carries no `status` field. Adding one back means adding it to the model, the API and the
+  store together.
 - Selector prefix drift — 4 lint warnings (see Component conventions).
 - `prefer-ngsrc` is a **warning**, not an error: the mock avatars are remote (`i.pravatar.cc`) and
   need an `NgOptimizedImage` loader configured before they can move to `ngSrc`. The local

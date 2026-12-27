@@ -1,0 +1,25 @@
+<ng-container *transloco="let t; prefix: 'contacts.delete'">
+  <h2 mat-dialog-title>{{ t('title') }}</h2>
+
+  <mat-dialog-content>
+    <p class="text-sm text-text-secondary">{{ t('description', { name: name }) }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="justify-end gap-2">
+    <button
+      type="button"
+      class="rounded-lg px-4 py-2 text-sm font-medium cursor-pointer hover:bg-gray-100"
+      mat-dialog-close
+    >
+      {{ t('cancel') }}
+    </button>
+
+    <button
+      type="button"
+      class="rounded-lg bg-error px-4 py-2 text-sm font-medium text-white cursor-pointer hover:brightness-90"
+      [mat-dialog-close]="true"
+    >
+      {{ t('confirm') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>
