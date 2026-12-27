@@ -1,0 +1,60 @@
+<ng-container *transloco="let t; prefix: 'contacts.edit'">
+  <h2 mat-dialog-title>{{ t('title') }}</h2>
+
+  <mat-dialog-content>
+    <p class="mb-4 text-sm text-text-secondary">
+      {{ t('description', { name: accountName }) }}
+    </p>
+
+    <form class="flex flex-col" (ngSubmit)="save()">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ t('firstName') }}</mat-label>
+        <input matInput [formField]="nameForm.firstName" />
+        @for (error of nameForm.firstName().errors(); track error.kind) {
+          <mat-error>{{ t(error.message ?? 'invalid') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ t('lastName') }}</mat-label>
+        <input matInput [formField]="nameForm.lastName" />
+        @for (error of nameForm.lastName().errors(); track error.kind) {
+          <mat-error>{{ t(error.message ?? 'invalid') }}</mat-error>
+        }
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="flex-wrap justify-between gap-2">
+    @if (canReset) {
+      <button
+        type="button"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary cursor-pointer hover:text-primary"
+        (click)="resetToOriginal()"
+      >
+        {{ t('reset') }}
+      </button>
+    } @else {
+      <span></span>
+    }
+
+    <span class="flex gap-2">
+      <button
+        type="button"
+        class="rounded-lg px-3 py-2 text-sm font-medium cursor-pointer hover:bg-gray-100"
+        mat-dialog-close
+      >
+        {{ t('cancel') }}
+      </button>
+
+      <button
+        type="button"
+        class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="!canSave()"
+        (click)="save()"
+      >
+        {{ t('save') }}
+      </button>
+    </span>
+  </mat-dialog-actions>
+</ng-container>

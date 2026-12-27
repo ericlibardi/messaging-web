@@ -1,0 +1,40 @@
+<section class="mx-auto flex h-full max-w-3xl flex-col px-6" *transloco="let t; prefix: 'contacts'">
+  <web-chats-contacts-header (addContact)="openAddContact()" />
+
+  @if (store.isLoading()) {
+    <p class="py-4 text-sm text-text-secondary">{{ t('loading') }}</p>
+  } @else if (store.hasFailed()) {
+    <div class="flex flex-col items-start gap-2 py-4">
+      <p class="text-sm text-error">{{ t('errors.loadFailed') }}</p>
+      <button
+        type="button"
+        class="text-sm font-medium text-primary cursor-pointer hover:underline"
+        (click)="store.load({ force: true })"
+      >
+        {{ t('errors.retry') }}
+      </button>
+    </div>
+  } @else if (store.hasNoContacts()) {
+    <!-- Nothing to search through, so the search box stays out of the way. -->
+    <web-chats-contacts-empty-state (addContact)="openAddContact()" />
+  } @else {
+    <web-chats-search-input
+      [value]="store.searchTerm()"
+      [placeholder]="t('searchPlaceholder')"
+      (valueChange)="store.setSearchTerm($event)"
+    />
+
+    <!-- Rename failures surface here, not in the dialog: the dialog has already
+         closed by the time the call resolves. -->
+    @if (store.error(); as errorKey) {
+      <p class="pb-2 text-sm text-error">{{ errorKey | transloco }}</p>
+    }
+
+    <web-chats-contact-list
+      class="flex-auto"
+      [contacts]="store.visibleContacts()"
+      (editName)="openEditName($event)"
+      (deleteContact)="confirmDelete($event)"
+    />
+  }
+</section>

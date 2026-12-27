@@ -1,0 +1,15 @@
+<mat-form-field class="w-full" appearance="outline">
+  <input
+    matInput
+    type="search"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="placeholder()"
+    [value]="value()"
+    (input)="onInput($event)"
+  />
+  <i
+    matTextPrefix
+    class="fa-solid fa-magnifying-glass text-text-secondary mr-2"
+    aria-hidden="true"
+  ></i>
+</mat-form-field>

@@ -6,29 +6,40 @@
     <img src="/images/logo.png" [alt]="t('logoAlt')" class="logo" />
   </div>
 
-  <div class="flex flex-col gap-2 w-full pt-2 grow-2">
-    <div
-      class="flex flex-col justify-center items-center w-full gap-2.5 py-3 text-surface cursor-pointer rounded-s-xl hover:bg-sidebar-hover"
+  <!-- Real anchors, not clickable divs: the nav has to be keyboard-reachable,
+       and `routerLinkActive` owns the highlight so no signal has to track it. -->
+  <nav class="flex flex-col gap-2 w-full pt-2 grow-2">
+    <a
+      class="flex flex-col justify-center items-center w-full gap-2.5 py-3 text-surface rounded-s-xl hover:bg-sidebar-hover"
+      routerLink="/chats"
+      routerLinkActive="bg-sidebar-hover"
     >
-      <i class="fa-solid fa-comment text-2xl"></i>
+      <i class="fa-solid fa-comment text-2xl" aria-hidden="true"></i>
       <span class="text-xs">{{ t('chats') }}</span>
-    </div>
-    <div
-      class="flex flex-col justify-center items-center w-full gap-2.5 py-3 text-surface cursor-pointer rounded-s-xl hover:bg-sidebar-hover"
-    >
-      <i class="fa-regular fa-address-book text-2xl"></i>
-      <span class="text-xs">{{ t('contacts') }}</span>
-    </div>
-    <div
-      class="flex flex-col justify-center items-center w-full gap-2.5 py-3 text-surface cursor-pointer rounded-s-xl hover:bg-sidebar-hover"
-    >
-      <i class="fa-solid fa-gear text-2xl"></i>
-      <span class="text-xs">{{ t('settings') }}</span>
-    </div>
-  </div>
+    </a>
 
-  <div class="flex flex-col items-center w-full py-2 gap-2.5 text-surface cursor-pointer">
-    <i class="fa-regular fa-circle-user text-2xl"></i>
+    <a
+      class="flex flex-col justify-center items-center w-full gap-2.5 py-3 text-surface rounded-s-xl hover:bg-sidebar-hover"
+      routerLink="/contacts"
+      routerLinkActive="bg-sidebar-hover"
+    >
+      <i class="fa-regular fa-address-book text-2xl" aria-hidden="true"></i>
+      <span class="text-xs">{{ t('contacts') }}</span>
+    </a>
+
+    <!-- TODO: no settings feature exists yet, so this stays inert rather than
+         linking to a route that would redirect straight back to /chats. -->
+    <span
+      class="flex flex-col justify-center items-center w-full gap-2.5 py-3 text-surface/50"
+      aria-disabled="true"
+    >
+      <i class="fa-solid fa-gear text-2xl" aria-hidden="true"></i>
+      <span class="text-xs">{{ t('settings') }}</span>
+    </span>
+  </nav>
+
+  <div class="flex flex-col items-center w-full py-2 gap-2.5 text-surface">
+    <i class="fa-regular fa-circle-user text-2xl" aria-hidden="true"></i>
     <span class="text-xs">Eric P.</span>
   </div>
 </aside>

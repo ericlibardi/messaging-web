@@ -2,25 +2,33 @@
 @let name = d.name;
 @let hasPhoto = !!d.photoUrl;
 
-<div class="flex gap-3 py-3 px-6" [class.bg-indigo-50]="isActive()">
-  <div
-    class="size-12 overflow-hidden rounded-full flex-none"
-    [class.flex]="!hasPhoto"
-    [class.justify-center]="!hasPhoto"
-    [class.items-center]="!hasPhoto"
-    [class.bg-gray-300]="!hasPhoto"
-  >
-    @if (d.photoUrl; as photoUrl) {
-      <img class="object-cover" [src]="photoUrl" [alt]="name" />
-    } @else {
-      <i class="fa-solid fa-user-astronaut text-2xl text-gray-50" aria-hidden="true"></i>
-    }
+<div class="flex gap-3 py-3 px-6" *transloco="let t; prefix: 'presence'">
+  <div class="relative flex-none">
+    <div
+      class="size-12 overflow-hidden rounded-full"
+      [class.flex]="!hasPhoto"
+      [class.justify-center]="!hasPhoto"
+      [class.items-center]="!hasPhoto"
+      [class.bg-gray-300]="!hasPhoto"
+    >
+      @if (d.photoUrl; as photoUrl) {
+        <img class="object-cover" [src]="photoUrl" [alt]="name" />
+      } @else {
+        <i class="fa-solid fa-user-astronaut text-2xl text-gray-50" aria-hidden="true"></i>
+      }
+    </div>
+
+    <web-chats-presence-dot
+      class="absolute bottom-0 right-0"
+      [status]="d.status"
+      [label]="t(d.status)"
+    />
   </div>
 
   <div class="flex-auto min-w-0">
     <span class="flex justify-between gap-2">
       <h5 class="text-base font-bold truncate">{{ name }}</h5>
-      <p class="text-sm text-gray-500 flex-none">{{ d.lastMessageDate }}</p>
+      <p class="text-sm text-gray-500 flex-none">{{ d.lastMessageAt | chatTimestamp }}</p>
     </span>
 
     <span class="flex justify-between gap-2">

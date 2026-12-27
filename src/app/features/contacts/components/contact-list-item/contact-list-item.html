@@ -1,0 +1,64 @@
+@let contact = details();
+
+<div class="flex items-center gap-4 py-3" *transloco="let t; prefix: 'contacts'">
+  <div class="size-12 flex-none overflow-hidden rounded-full">
+    @if (contact.photoUrl; as photoUrl) {
+      <!-- `alt=""`: the name is rendered as text right next to it, so a
+           duplicated alt would be announced twice. -->
+      <img class="size-full object-cover" [src]="photoUrl" alt="" />
+    } @else {
+      <span
+        class="flex size-full items-center justify-center bg-primary/10 text-sm font-semibold text-primary"
+        aria-hidden="true"
+      >
+        {{ initials() }}
+      </span>
+    }
+  </div>
+
+  <div class="min-w-0 flex-auto">
+    <!-- Two flex items rather than one string: each truncates on its own, so a
+         long pair of names never gets cut mid-parenthesis. -->
+    <h5 class="flex min-w-0 items-baseline gap-1.5 text-base font-semibold">
+      <span class="truncate">{{ displayName() }}</span>
+      @if (renamed()) {
+        <span class="truncate text-sm font-normal text-text-secondary">
+          {{ t('item.realName', { name: accountName() }) }}
+        </span>
+      }
+    </h5>
+
+    <p class="truncate text-sm text-text-secondary">
+      {{ contact.email }}
+      @if (contact.phone) {
+        <span> · {{ contact.phone }}</span>
+      }
+    </p>
+  </div>
+
+  <!-- One overflow trigger rather than an icon button per action: the row stays
+       quiet, and new actions cost nothing visually. `MatMenu` owns the roles,
+       focus trap and Escape handling. -->
+  <button
+    type="button"
+    class="flex-none cursor-pointer rounded-lg p-2 text-text-secondary hover:bg-gray-100 hover:text-primary aria-expanded:bg-gray-100 aria-expanded:text-primary"
+    [attr.aria-label]="t('item.moreOptions', { name: displayName() })"
+    [matMenuTriggerFor]="actions"
+  >
+    <i class="fa-solid fa-ellipsis-vertical text-lg" aria-hidden="true"></i>
+  </button>
+
+  <mat-menu #actions="matMenu">
+    <button type="button" mat-menu-item (click)="editName.emit(contact)">
+      <i class="fa-regular fa-pen-to-square mr-3 w-4 text-text-secondary" aria-hidden="true"></i>
+      <span>{{ t('item.edit') }}</span>
+    </button>
+
+    <mat-divider />
+
+    <button type="button" mat-menu-item (click)="deleteContact.emit(contact)">
+      <i class="fa-regular fa-trash-can mr-3 w-4 text-error" aria-hidden="true"></i>
+      <span class="text-error">{{ t('item.delete') }}</span>
+    </button>
+  </mat-menu>
+</div>

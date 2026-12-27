@@ -62,9 +62,15 @@ src/app/
       guards/                     Route guards (`CanActivateFn`). Validation and redirects
                                   live here, never inside a component.
       models/                     Interfaces and union types.
+      pipes/                      Display formatting. Promote to a shared folder
+                                  on the second consuming feature.
       services/                   Backend access only (HTTP / socket). No caching.
       store/                      Signal stores — the feature's state. See docs/stores.md.
       mocks/                      Fixtures used until the backend exists.
+  shared/          Used by two or more features. No feature identity, no state.
+    models/          Types more than one feature speaks, e.g. PresenceStatus.
+    ui/              Presentational components, one folder each. i18n-free:
+                     translated text arrives through an input.
   app.config.ts    Root providers.
   app.routes.ts    Top-level routes.
 src/environments/  environment.ts (prod) / environment.development.ts.
@@ -79,7 +85,11 @@ public/i18n/       en.json, es.json.
   location only on the second real consumer, not in anticipation of one.
 - `core/` is for singletons with no feature identity. Never import from `features/` inside `core/`.
 - Features must not import from each other. If two features need the same thing, it belongs in
-  `core/` or a shared folder.
+  `core/` or `shared/`.
+- `shared/ui/` components take **already-translated** strings as inputs and never import Transloco.
+  A shared component that owned an i18n key would own a namespace belonging to a feature. See
+  [`search-input`](src/app/shared/ui/search-input/search-input.ts) and
+  [`presence-dot`](src/app/shared/ui/presence-dot/presence-dot.ts).
 
 ---
 
@@ -112,8 +122,8 @@ Naming follows the Angular 20+ style the project already uses: **no suffixes**. 
 `chat-list/` is `ChatList` in `chat-list.ts`, not `ChatListComponent`.
 
 **Selector prefix is `web-chats-`** for every component (it is the prefix declared in
-`angular.json`). Five existing selectors drift from this (`app-root`, `app-chats`,
-`app-empty-state`, `web-chat-shell`, `web-chat-sidebar`) and show up as lint **warnings** — fix them
+`angular.json`). Four existing selectors drift from this (`app-root`, `app-chats`,
+`app-empty-state`, `web-chat-shell`) and show up as lint **warnings** — fix them
 when you touch those files, and never add new drift. Once they are all renamed, promote
 `@angular-eslint/component-selector` to `error` in `eslint.config.mjs`.
 
@@ -225,6 +235,18 @@ Use the structural directive with a `prefix` so keys stay short:
 Keys are nested by feature in `public/i18n/en.json` and `public/i18n/es.json`. **Every key must be
 added to both files in the same commit** — there is no fallback-language check in the build.
 
+### Dates and times
+
+Models store **ISO 8601 instants only** — never a pre-formatted label. Timezone and locale belong to
+the viewer, not the server, and a stored `"Yesterday"` is wrong by morning.
+
+Render with [`ChatTimestampPipe`](src/app/features/chats/pipes/chat-timestamp-pipe.ts), which tiers
+the output the way chat clients do: time today → "Yesterday" → weekday name within the last week →
+numeric date. It formats through `Intl`, keyed on Transloco's active language, so 12h/24h time and
+date-component order follow the locale automatically. **Do not** register Angular locale data or
+reach for `DatePipe` with a hardcoded format — that reintroduces the en/es divergence the pipe exists
+to avoid.
+
 ---
 
 ## Testing
@@ -260,14 +282,36 @@ is checked automatically.
 
 Treat these as the current backlog, not as patterns to copy:
 
-- **No backend.** `services/` and `store/` folders do not exist yet; `mocks/chats.mock.ts` is the
-  data source, read directly by `ChatList`, `Conversation` and `chatExistsGuard`. Routing them
-  through `ChatsStore` is the next structural change — see
-  [`docs/stores.md`](docs/stores.md#migration-checklist-current-code--stores).
-- `ChatList` holds its own `chatActive` signal instead of deriving the active chat from the route.
-  It belongs in the store.
-- `ChatSearch` renders an input with no binding and no filtering logic.
-- Selector prefix drift — 5 lint warnings (see Component conventions).
+- **No backend.** [`ChatsApi`](src/app/features/chats/services/chats-api.ts) and
+  [`ContactsApi`](src/app/features/contacts/services/contacts-api.ts) return mock data from resolved
+  promises. Their signatures are already async, so swapping in `HttpClient` touches those two files —
+  nothing in the stores or the components changes. `ContactsApi` additionally keeps an in-memory
+  `rows` array so `add` and `rename` survive until the next `list()`; that stand-in goes away with
+  the mock bodies.
+- **No conversation thread.** [`conversation.html`](src/app/features/chats/components/conversation/conversation.html)
+  renders only the header. No message list, bubbles, or composer exist yet — this is the biggest
+  missing feature. `Message` model, `chat.*` i18n keys and the `--color-message-sent` /
+  `--color-message-received` tokens are all already in place for it.
+- Because the mock API resolves instantly, the loading and error branches in `chat-list.html` are
+  effectively unreachable today. They are written and translated, but untested against real latency.
+- **Adding a contact is immediate** — the other person never consents. The agreed next iteration is
+  a request/accept flow: `ContactsApi.add` creates a pending `ContactRequest`, the contact renders as
+  "Pending" until accepted, and incoming requests arrive over the WebSocket. Needs a `requestStatus`
+  field on `Contact`, a pending section in the list, an incoming-requests view at
+  `/contacts/requests`, and new `contacts.*` keys in both i18n files.
+- **No way to block a contact.** Removing one is done — the row's overflow menu offers Edit and
+  Delete, and `ContactsStore.removeContact()` is optimistic with a rollback. Blocking is still open,
+  and is deliberately not the same thing: a blocked account must not be able to reach the user
+  again, so it needs server-side state rather than a row deletion.
+- **No way to start a chat from a contact.** The obvious next action on a contact row, but it needs a
+  deliberate design: features must not import from each other, so the link from `contacts` to a chat
+  belongs in `shared/` or `core/`, not in a direct import.
+- **Presence is static.** `PresenceStatus` renders in the chat list and the conversation header, but
+  nothing updates it — the values come straight from `MOCK_CHATS`. It moves when the WebSocket lands.
+  Contacts deliberately does **not** show presence: an address book is not a presence view, so
+  `Contact` carries no `status` field. Adding one back means adding it to the model, the API and the
+  store together.
+- Selector prefix drift — 4 lint warnings (see Component conventions).
 - `prefer-ngsrc` is a **warning**, not an error: the mock avatars are remote (`i.pravatar.cc`) and
   need an `NgOptimizedImage` loader configured before they can move to `ngSrc`. The local
   `empty-state.jpg` and `logo.png` can migrate now. Promote the rule to `error` once all four do.

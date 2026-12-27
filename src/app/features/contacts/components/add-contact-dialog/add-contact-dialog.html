@@ -1,0 +1,95 @@
+<ng-container *transloco="let t; prefix: 'contacts.add'">
+  <h2 mat-dialog-title>{{ t('title') }}</h2>
+
+  <mat-dialog-content>
+    <p class="mb-4 text-sm text-text-secondary">{{ t('description') }}</p>
+
+    <form class="flex items-start gap-2" (ngSubmit)="search()">
+      <mat-form-field class="flex-auto" appearance="outline">
+        <mat-label>{{ t('queryLabel') }}</mat-label>
+        <input
+          matInput
+          type="search"
+          [placeholder]="t('queryPlaceholder')"
+          [formField]="searchForm.query"
+        />
+        @for (error of searchForm.query().errors(); track error.kind) {
+          <mat-error>{{ t(error.message ?? 'queryInvalid') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        type="submit"
+        class="mt-2 flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white cursor-pointer hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="isSearching()"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span>{{ t('search') }}</span>
+      </button>
+    </form>
+
+    <!-- Announced politely: without this the result list silently swaps under a
+         screen reader still focused on the query field. -->
+    <div aria-live="polite">
+      @if (isSearching()) {
+        <p class="py-4 text-sm text-text-secondary">{{ t('searching') }}</p>
+      } @else if (error(); as errorKey) {
+        <p class="py-4 text-sm text-error">{{ errorKey | transloco }}</p>
+      } @else if (hasSearched()) {
+        <ul class="divide-y divide-gray-100">
+          @for (user of results(); track user.id) {
+            <li class="flex items-center gap-3 py-3">
+              <div class="size-10 flex-none overflow-hidden rounded-full">
+                @if (user.photoUrl; as photoUrl) {
+                  <img class="size-full object-cover" [src]="photoUrl" alt="" />
+                } @else {
+                  <span
+                    class="flex size-full items-center justify-center bg-gray-100 text-text-secondary"
+                    aria-hidden="true"
+                  >
+                    <i class="fa-solid fa-user"></i>
+                  </span>
+                }
+              </div>
+
+              <div class="min-w-0 flex-auto">
+                <p class="truncate text-sm font-semibold">{{ displayName(user) }}</p>
+                <p class="truncate text-sm text-text-secondary">{{ user.email }}</p>
+              </div>
+
+              @if (isAdded(user)) {
+                <span
+                  class="flex-none rounded-lg bg-gray-100 px-3 py-2 text-sm text-text-secondary"
+                >
+                  {{ t('alreadyAdded') }}
+                </span>
+              } @else {
+                <button
+                  type="button"
+                  class="flex-none rounded-lg border border-indigo-200 px-3 py-2 text-sm font-medium text-primary cursor-pointer hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+                  [disabled]="pendingUserId() === user.id"
+                  [attr.aria-label]="t('addNamed', { name: displayName(user) })"
+                  (click)="add(user)"
+                >
+                  {{ pendingUserId() === user.id ? t('adding') : t('add') }}
+                </button>
+              }
+            </li>
+          } @empty {
+            <li class="py-4 text-sm text-text-secondary">{{ t('noMatches') }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="justify-end">
+    <button
+      type="button"
+      class="rounded-lg px-4 py-2 text-sm font-medium cursor-pointer hover:bg-gray-100"
+      mat-dialog-close
+    >
+      {{ t('close') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

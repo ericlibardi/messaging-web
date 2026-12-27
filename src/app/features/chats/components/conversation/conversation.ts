@@ -1,7 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 
 import { ConversationHeader } from '../conversation-header/conversation-header';
-import { MOCK_CHATS } from '../../mocks/chats.mock';
+import { ChatsStore } from '../../store/chats-store';
 
 @Component({
   selector: 'web-chats-conversation',
@@ -10,11 +10,13 @@ import { MOCK_CHATS } from '../../mocks/chats.mock';
   styleUrl: './conversation.scss',
 })
 export class Conversation {
+  private readonly store = inject(ChatsStore);
+
   /**
    * Bound from the `:chatId` route param by `withComponentInputBinding()`.
-   * `chatExistsGuard` has already rejected ids with no matching chat.
+   * `chatExistsGuard` has already loaded the store and rejected unknown ids.
    */
   readonly chatId = input.required<string>();
 
-  readonly details = computed(() => MOCK_CHATS.find((chat) => chat.id === this.chatId()) ?? null);
+  readonly details = computed(() => this.store.findById(this.chatId()));
 }

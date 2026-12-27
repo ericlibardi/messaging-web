@@ -1,0 +1,16 @@
+<ul class="divide-y divide-gray-100" *transloco="let t; prefix: 'contacts'">
+  @for (contact of contacts(); track contact.id) {
+    <li>
+      <web-chats-contact-list-item
+        [details]="contact"
+        (editName)="editName.emit($event)"
+        (deleteContact)="deleteContact.emit($event)"
+      />
+    </li>
+  } @empty {
+    <li class="py-8 text-center">
+      <p class="text-sm font-medium">{{ t('noResults.title') }}</p>
+      <p class="mt-1 text-sm text-text-secondary">{{ t('noResults.description') }}</p>
+    </li>
+  }
+</ul>
