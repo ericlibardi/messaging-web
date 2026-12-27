@@ -1,11 +1,13 @@
 import { Component, input } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 import { Chat } from '../../models/chat';
 import { ChatTimestampPipe } from '../../pipes/chat-timestamp-pipe';
+import { PresenceDot } from '../../../../shared/ui/presence-dot/presence-dot';
 
 @Component({
   selector: 'web-chats-chat-list-item',
-  imports: [ChatTimestampPipe],
+  imports: [ChatTimestampPipe, PresenceDot, TranslocoDirective],
   templateUrl: './chat-list-item.html',
   styleUrl: './chat-list-item.scss',
 })

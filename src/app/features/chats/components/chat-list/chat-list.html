@@ -4,7 +4,11 @@
 >
   <div class="px-6 flex-none">
     <web-chats-chat-list-header />
-    <web-chats-chat-search />
+    <web-chats-search-input
+      [value]="store.searchTerm()"
+      [placeholder]="t('searchPlaceholder')"
+      (valueChange)="store.setSearchTerm($event)"
+    />
   </div>
 
   @if (store.isLoading()) {

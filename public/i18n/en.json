@@ -30,12 +30,72 @@
     "title": "Chat",
     "placeholder": "Type a message…",
     "send": "Send",
-    "empty": "No messages yet. Say hello!"
+    "empty": "No messages yet. Say hello!",
+    "moreOptions": "More options"
   },
   "sidebar": {
     "logoAlt": "Logo",
     "chats": "Chats",
     "contacts": "Contacts",
     "settings": "Settings"
+  },
+  "presence": {
+    "online": "Online",
+    "away": "Away",
+    "offline": "Offline"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "addContact": "Add contact",
+    "searchPlaceholder": "Search contacts...",
+    "loading": "Loading contacts...",
+    "noResults": {
+      "title": "No contacts found",
+      "description": "No contact matches your search."
+    },
+    "empty": {
+      "title": "No contacts yet",
+      "description": "Find people by their email address or phone number and add them to start chatting.",
+      "action": "Add your first contact"
+    },
+    "item": {
+      "realName": "Saved by you · {{name}}",
+      "editName": "Edit the name saved for {{name}}"
+    },
+    "add": {
+      "title": "Add contact",
+      "description": "Find someone by their email address or phone number.",
+      "queryLabel": "Email or phone number",
+      "queryPlaceholder": "name@example.com",
+      "queryRequired": "Enter an email address or a phone number.",
+      "queryInvalid": "That doesn't look like an email address or a phone number.",
+      "search": "Search",
+      "searching": "Searching...",
+      "noMatches": "Nobody matches that email or phone number.",
+      "add": "Add",
+      "addNamed": "Add {{name}} to your contacts",
+      "adding": "Adding...",
+      "alreadyAdded": "Already added",
+      "close": "Close"
+    },
+    "edit": {
+      "title": "Edit name",
+      "description": "This name is only visible to you. Their real name is {{name}}.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "required": "A first name is required.",
+      "tooLong": "Keep it under 60 characters.",
+      "invalid": "Check this field.",
+      "reset": "Reset to original name",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "errors": {
+      "loadFailed": "Could not load your contacts.",
+      "searchFailed": "Could not run the search. Try again.",
+      "addFailed": "Could not add that contact. Try again.",
+      "renameFailed": "Could not save the new name. Try again.",
+      "retry": "Try again"
+    }
   }
 }

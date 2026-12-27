@@ -1,4 +1,4 @@
-export type ChatStatus = 'online' | 'away' | 'offline';
+import { PresenceStatus } from '../../../shared/models/presence-status';
 
 export interface Chat {
   id: string;
@@ -14,5 +14,6 @@ export interface Chat {
    */
   lastMessageAt: string;
   unreadMessagesCount: number;
-  status: ChatStatus;
+  /** Shared with contacts — see `shared/models/presence-status.ts`. */
+  status: PresenceStatus;
 }

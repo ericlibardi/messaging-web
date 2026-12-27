@@ -419,14 +419,20 @@ Done:
 - [x] `ChatsStore` with `load()` caching, search, unread counts.
 - [x] `ChatList`, `Conversation` and `chatExistsGuard` read the store; no component imports
       `MOCK_CHATS` any more.
-- [x] `ChatSearch` wired to `setSearchTerm()`, list renders `visibleChats()`.
+- [x] Search wired to `setSearchTerm()`, list renders `visibleChats()`. The input itself is now
+      [`shared/ui/search-input`](../src/app/shared/ui/search-input/search-input.ts), shared with contacts.
 - [x] Active-chat highlight via `routerLinkActive` instead of store state.
+- [x] `ContactsApi` + `ContactsStore` for the contacts feature, built to this pattern from the
+      start: cached `load()`, derived `visibleContacts()`, optimistic `renameContact()`, and an
+      `applyPresence()` entry point waiting for the socket.
 
 Remaining, in order:
 
 1. `features/chats/models/message.ts` and the thread UI (message list, bubbles, composer).
 2. Message cache in the store (`loadMessages`, keyed by chat id — see **Keyed caches**).
 3. `RealtimeClient` in `core/realtime/`, plus `applyIncomingMessage` / `applyPresence` on the store.
+   `ContactsStore.applyPresence()` already exists and is keyed by `userId`, so one `presence:changed`
+   event can feed both features.
 4. `activeChatId` in the store, so realtime can suppress unread increments for the open chat.
 5. Optimistic `sendMessage`.
 6. Swap `ChatsApi` bodies to `HttpClient`, then delete `mocks/chats.mock.ts`.

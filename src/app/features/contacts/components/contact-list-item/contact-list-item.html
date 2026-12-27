@@ -1,0 +1,52 @@
+@let contact = details();
+
+<div class="flex items-center gap-4 py-3" *transloco="let t; prefix: 'contacts'">
+  <div class="relative flex-none">
+    <div class="size-12 overflow-hidden rounded-full">
+      @if (contact.photoUrl; as photoUrl) {
+        <!-- `alt=""`: the name is rendered as text right next to it, so a
+             duplicated alt would be announced twice. -->
+        <img class="size-full object-cover" [src]="photoUrl" alt="" />
+      } @else {
+        <span
+          class="flex size-full items-center justify-center bg-primary/10 text-sm font-semibold text-primary"
+          aria-hidden="true"
+        >
+          {{ initials() }}
+        </span>
+      }
+    </div>
+
+    <web-chats-presence-dot
+      class="absolute bottom-0 right-0"
+      [status]="contact.status"
+      [label]="`presence.${contact.status}` | transloco"
+    />
+  </div>
+
+  <div class="min-w-0 flex-auto">
+    <h5 class="truncate text-base font-semibold">{{ displayName() }}</h5>
+
+    @if (renamed()) {
+      <p class="truncate text-xs text-text-secondary">
+        {{ t('item.realName', { name: accountName() }) }}
+      </p>
+    }
+
+    <p class="truncate text-sm text-text-secondary">
+      {{ contact.email }}
+      @if (contact.phone) {
+        <span> · {{ contact.phone }}</span>
+      }
+    </p>
+  </div>
+
+  <button
+    type="button"
+    class="flex-none rounded-lg p-2 text-text-secondary cursor-pointer hover:bg-gray-100 hover:text-primary"
+    [attr.aria-label]="t('item.editName', { name: displayName() })"
+    (click)="editName.emit(contact)"
+  >
+    <i class="fa-regular fa-pen-to-square text-lg" aria-hidden="true"></i>
+  </button>
+</div>

@@ -14,6 +14,11 @@ export const routes: Routes = [
         path: 'chats',
         loadChildren: () => import('./features/chats/chats.routes').then((m) => m.chatsRoutes),
       },
+      {
+        path: 'contacts',
+        loadChildren: () =>
+          import('./features/contacts/contacts.routes').then((m) => m.contactsRoutes),
+      },
     ],
   },
   {

@@ -3,16 +3,16 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 import { ChatListHeader } from '../chat-list-header/chat-list-header';
-import { ChatSearch } from '../chat-search/chat-search';
 import { ChatListItem } from '../chat-list-item/chat-list-item';
 import { ChatsStore } from '../../store/chats-store';
+import { SearchInput } from '../../../../shared/ui/search-input/search-input';
 
 @Component({
   selector: 'web-chats-chat-list',
   imports: [
     ChatListHeader,
-    ChatSearch,
     ChatListItem,
+    SearchInput,
     RouterLink,
     RouterLinkActive,
     TranslocoDirective,

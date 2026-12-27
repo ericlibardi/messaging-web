@@ -1,0 +1,15 @@
+<div
+  class="flex justify-between items-center gap-4 pt-8 pb-5"
+  *transloco="let t; prefix: 'contacts'"
+>
+  <h3 class="text-2xl font-semibold">{{ t('title') }}</h3>
+
+  <button
+    type="button"
+    class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-primary-hover"
+    (click)="addContact.emit()"
+  >
+    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+    <span>{{ t('addContact') }}</span>
+  </button>
+</div>

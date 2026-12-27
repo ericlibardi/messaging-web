@@ -30,12 +30,72 @@
     "title": "Chat",
     "placeholder": "Escribe un mensaje…",
     "send": "Enviar",
-    "empty": "Aún no hay mensajes. ¡Saluda!"
+    "empty": "Aún no hay mensajes. ¡Saluda!",
+    "moreOptions": "Más opciones"
   },
   "sidebar": {
     "logoAlt": "Logotipo",
     "chats": "Chats",
     "contacts": "Contactos",
     "settings": "Ajustes"
+  },
+  "presence": {
+    "online": "En línea",
+    "away": "Ausente",
+    "offline": "Desconectado"
+  },
+  "contacts": {
+    "title": "Contactos",
+    "addContact": "Añadir contacto",
+    "searchPlaceholder": "Buscar contactos...",
+    "loading": "Cargando contactos...",
+    "noResults": {
+      "title": "Sin resultados",
+      "description": "Ningún contacto coincide con tu búsqueda."
+    },
+    "empty": {
+      "title": "Aún no tienes contactos",
+      "description": "Busca personas por su correo electrónico o número de teléfono y añádelas para empezar a chatear.",
+      "action": "Añade tu primer contacto"
+    },
+    "item": {
+      "realName": "Guardado por ti · {{name}}",
+      "editName": "Editar el nombre guardado de {{name}}"
+    },
+    "add": {
+      "title": "Añadir contacto",
+      "description": "Busca a alguien por su correo electrónico o número de teléfono.",
+      "queryLabel": "Correo electrónico o teléfono",
+      "queryPlaceholder": "nombre@ejemplo.com",
+      "queryRequired": "Introduce un correo electrónico o un número de teléfono.",
+      "queryInvalid": "Esto no parece un correo electrónico ni un número de teléfono.",
+      "search": "Buscar",
+      "searching": "Buscando...",
+      "noMatches": "Nadie coincide con ese correo o teléfono.",
+      "add": "Añadir",
+      "addNamed": "Añadir a {{name}} a tus contactos",
+      "adding": "Añadiendo...",
+      "alreadyAdded": "Ya añadido",
+      "close": "Cerrar"
+    },
+    "edit": {
+      "title": "Editar nombre",
+      "description": "Este nombre solo lo ves tú. Su nombre real es {{name}}.",
+      "firstName": "Nombre",
+      "lastName": "Apellidos",
+      "required": "El nombre es obligatorio.",
+      "tooLong": "Usa menos de 60 caracteres.",
+      "invalid": "Revisa este campo.",
+      "reset": "Restaurar el nombre original",
+      "cancel": "Cancelar",
+      "save": "Guardar"
+    },
+    "errors": {
+      "loadFailed": "No se pudieron cargar tus contactos.",
+      "searchFailed": "No se pudo realizar la búsqueda. Inténtalo de nuevo.",
+      "addFailed": "No se pudo añadir el contacto. Inténtalo de nuevo.",
+      "renameFailed": "No se pudo guardar el nuevo nombre. Inténtalo de nuevo.",
+      "retry": "Reintentar"
+    }
   }
 }
