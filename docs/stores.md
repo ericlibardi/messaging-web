@@ -2,6 +2,16 @@
 
 How state lives in this app. Read this before writing or changing a store.
 
+> **Status.** [`ChatsStore`](../src/app/features/chats/store/chats-store.ts) exists and is the live
+> example of everything below, but it implements a **subset**: chat list, search term, unread
+> counts. The message cache, realtime wiring and optimistic sends in this document are the _target_
+> design, not current code. Two deliberate divergences:
+>
+> - There is no `activeChatId` in the store. The chat list highlights the open conversation with
+>   `routerLinkActive` on a real `<a>`, so the router owns that state and nothing has to track it.
+>   Add `activeChatId` when realtime needs it (to suppress unread increments for the open chat).
+> - `ChatsApi` is mock-backed. Its method signatures are already the real async ones.
+
 ## Why
 
 Chat UIs navigate constantly — list → conversation → back → another conversation. If each navigation
@@ -151,7 +161,7 @@ export class ChatsStore {
     const isActive = this._activeChatId() === chatId;
     this.patchChat(chatId, (chat) => ({
       lastMessage: preview,
-      lastMessageDate: sentAt,
+      lastMessageAt: sentAt, // ISO 8601 — formatting happens in ChatTimestampPipe
       unreadMessagesCount: isActive ? 0 : chat.unreadMessagesCount + 1,
     }));
   }
@@ -401,13 +411,22 @@ it('does not refetch once loaded', async () => {
 Assert on the public signals and the number of API calls — that caching behaviour is the store's
 whole contract.
 
-## Migration checklist (current code → stores)
+## Migration checklist
 
-1. Create `features/chats/models/message.ts`.
-2. Create `features/chats/services/chats-api.ts`, backed by `MOCK_CHATS` behind the async signatures
-   until the real endpoints exist.
-3. Create `features/chats/store/chats-store.ts` as above.
-4. Replace `MOCK_CHATS` in `chat-list.ts` and `conversation.ts` with `ChatsStore`.
-5. Move the active-chat signal out of `ChatList` into the store, and drive it from the route id.
-6. Wire `ChatSearch` to `store.setSearchTerm()` and render `store.visibleChats()`.
-7. Delete `mocks/chats.mock.ts` once the API service is real.
+Done:
+
+- [x] `ChatsApi`, mock-backed behind the real async signatures.
+- [x] `ChatsStore` with `load()` caching, search, unread counts.
+- [x] `ChatList`, `Conversation` and `chatExistsGuard` read the store; no component imports
+      `MOCK_CHATS` any more.
+- [x] `ChatSearch` wired to `setSearchTerm()`, list renders `visibleChats()`.
+- [x] Active-chat highlight via `routerLinkActive` instead of store state.
+
+Remaining, in order:
+
+1. `features/chats/models/message.ts` and the thread UI (message list, bubbles, composer).
+2. Message cache in the store (`loadMessages`, keyed by chat id — see **Keyed caches**).
+3. `RealtimeClient` in `core/realtime/`, plus `applyIncomingMessage` / `applyPresence` on the store.
+4. `activeChatId` in the store, so realtime can suppress unread increments for the open chat.
+5. Optimistic `sendMessage`.
+6. Swap `ChatsApi` bodies to `HttpClient`, then delete `mocks/chats.mock.ts`.

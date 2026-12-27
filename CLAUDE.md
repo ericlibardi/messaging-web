@@ -62,6 +62,8 @@ src/app/
       guards/                     Route guards (`CanActivateFn`). Validation and redirects
                                   live here, never inside a component.
       models/                     Interfaces and union types.
+      pipes/                      Display formatting. Promote to a shared folder
+                                  on the second consuming feature.
       services/                   Backend access only (HTTP / socket). No caching.
       store/                      Signal stores — the feature's state. See docs/stores.md.
       mocks/                      Fixtures used until the backend exists.
@@ -225,6 +227,18 @@ Use the structural directive with a `prefix` so keys stay short:
 Keys are nested by feature in `public/i18n/en.json` and `public/i18n/es.json`. **Every key must be
 added to both files in the same commit** — there is no fallback-language check in the build.
 
+### Dates and times
+
+Models store **ISO 8601 instants only** — never a pre-formatted label. Timezone and locale belong to
+the viewer, not the server, and a stored `"Yesterday"` is wrong by morning.
+
+Render with [`ChatTimestampPipe`](src/app/features/chats/pipes/chat-timestamp-pipe.ts), which tiers
+the output the way chat clients do: time today → "Yesterday" → weekday name within the last week →
+numeric date. It formats through `Intl`, keyed on Transloco's active language, so 12h/24h time and
+date-component order follow the locale automatically. **Do not** register Angular locale data or
+reach for `DatePipe` with a hardcoded format — that reintroduces the en/es divergence the pipe exists
+to avoid.
+
 ---
 
 ## Testing
@@ -260,13 +274,15 @@ is checked automatically.
 
 Treat these as the current backlog, not as patterns to copy:
 
-- **No backend.** `services/` and `store/` folders do not exist yet; `mocks/chats.mock.ts` is the
-  data source, read directly by `ChatList`, `Conversation` and `chatExistsGuard`. Routing them
-  through `ChatsStore` is the next structural change — see
-  [`docs/stores.md`](docs/stores.md#migration-checklist-current-code--stores).
-- `ChatList` holds its own `chatActive` signal instead of deriving the active chat from the route.
-  It belongs in the store.
-- `ChatSearch` renders an input with no binding and no filtering logic.
+- **No backend.** [`ChatsApi`](src/app/features/chats/services/chats-api.ts) returns
+  `MOCK_CHATS` from a resolved promise. Its signatures are already async, so swapping in `HttpClient`
+  touches that one file — nothing in `ChatsStore` or the components changes.
+- **No conversation thread.** [`conversation.html`](src/app/features/chats/components/conversation/conversation.html)
+  renders only the header. No message list, bubbles, or composer exist yet — this is the biggest
+  missing feature. `Message` model, `chat.*` i18n keys and the `--color-message-sent` /
+  `--color-message-received` tokens are all already in place for it.
+- Because the mock API resolves instantly, the loading and error branches in `chat-list.html` are
+  effectively unreachable today. They are written and translated, but untested against real latency.
 - Selector prefix drift — 5 lint warnings (see Component conventions).
 - `prefer-ngsrc` is a **warning**, not an error: the mock avatars are remote (`i.pravatar.cc`) and
   need an `NgOptimizedImage` loader configured before they can move to `ngSrc`. The local

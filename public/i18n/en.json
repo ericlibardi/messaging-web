@@ -9,6 +9,16 @@
   },
   "chats": {
     "title": "Chats",
+    "searchPlaceholder": "Search chats...",
+    "noResults": "No chats match your search.",
+    "loading": "Loading chats...",
+    "date": {
+      "yesterday": "Yesterday"
+    },
+    "errors": {
+      "loadFailed": "Could not load your chats.",
+      "retry": "Try again"
+    },
     "emptyState": {
       "imageAlt": "Empty State",
       "title": "Select a chat",

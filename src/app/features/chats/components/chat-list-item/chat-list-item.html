@@ -2,7 +2,7 @@
 @let name = d.name;
 @let hasPhoto = !!d.photoUrl;
 
-<div class="flex gap-3 py-3 px-6" [class.bg-indigo-50]="isActive()">
+<div class="flex gap-3 py-3 px-6">
   <div
     class="size-12 overflow-hidden rounded-full flex-none"
     [class.flex]="!hasPhoto"
@@ -20,7 +20,7 @@
   <div class="flex-auto min-w-0">
     <span class="flex justify-between gap-2">
       <h5 class="text-base font-bold truncate">{{ name }}</h5>
-      <p class="text-sm text-gray-500 flex-none">{{ d.lastMessageDate }}</p>
+      <p class="text-sm text-gray-500 flex-none">{{ d.lastMessageAt | chatTimestamp }}</p>
     </span>
 
     <span class="flex justify-between gap-2">

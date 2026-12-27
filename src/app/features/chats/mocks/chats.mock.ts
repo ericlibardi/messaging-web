@@ -1,12 +1,23 @@
 import { Chat } from '../models/chat';
 
+/**
+ * Timestamps are generated relative to "now" so the chat list always exercises
+ * every tier of `ChatTimestampPipe` (time / yesterday / weekday / date) no
+ * matter when the app is run. Fixed dates would silently collapse into the
+ * "older" tier as the file aged.
+ */
+const hoursAgo = (hours: number): string =>
+  new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+
+const daysAgo = (days: number): string => hoursAgo(days * 24);
+
 export const MOCK_CHATS: Chat[] = [
   {
     id: '1',
     name: 'Alice Johnson',
     photoUrl: 'https://i.pravatar.cc/150?img=5',
     lastMessage: "That's great to hear!",
-    lastMessageDate: '10:24 AM',
+    lastMessageAt: hoursAgo(2),
     unreadMessagesCount: 2,
     status: 'online',
   },
@@ -15,7 +26,7 @@ export const MOCK_CHATS: Chat[] = [
     name: 'John Smith',
     photoUrl: 'https://i.pravatar.cc/150?img=12',
     lastMessage: 'See you tomorrow.',
-    lastMessageDate: '9:15 AM',
+    lastMessageAt: hoursAgo(5),
     unreadMessagesCount: 1,
     status: 'online',
   },
@@ -24,16 +35,16 @@ export const MOCK_CHATS: Chat[] = [
     name: 'Emma Wilson',
     photoUrl: 'https://i.pravatar.cc/150?img=9',
     lastMessage: 'Can you send me the file?',
-    lastMessageDate: 'Yesterday',
+    lastMessageAt: daysAgo(1),
     unreadMessagesCount: 0,
     status: 'away',
   },
   {
     id: '4',
     name: 'Olivia Brown',
-    photoUrl: '',
+    photoUrl: null,
     lastMessage: 'Thank you!',
-    lastMessageDate: 'Yesterday',
+    lastMessageAt: daysAgo(1),
     unreadMessagesCount: 0,
     status: 'offline',
   },
@@ -42,16 +53,16 @@ export const MOCK_CHATS: Chat[] = [
     name: 'James Taylor',
     photoUrl: 'https://i.pravatar.cc/150?img=13',
     lastMessage: "Let's catch up soon.",
-    lastMessageDate: 'Monday',
+    lastMessageAt: daysAgo(3),
     unreadMessagesCount: 0,
     status: 'offline',
   },
   {
     id: '6',
     name: 'Sophia Martinez',
-    photoUrl: '',
+    photoUrl: null,
     lastMessage: 'Okay, no worries.',
-    lastMessageDate: 'Sunday',
+    lastMessageAt: daysAgo(12),
     unreadMessagesCount: 0,
     status: 'offline',
   },
